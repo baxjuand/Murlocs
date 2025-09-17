@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/davidbayona/Desktop/TEST2/TEST2/main'
+relocations:     []
+...
