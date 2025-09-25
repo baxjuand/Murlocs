@@ -935,6 +935,7 @@ public:
         enemies.clear();
     }
     
+
     //Get Enemies
     
     Enemy* getEnemy()
@@ -957,6 +958,7 @@ public:
             {
                 return false;
             }
+
         }
         
         return true;
@@ -994,9 +996,9 @@ public:
     
     //Add Rewrads Method
     
-    void defineLevelReward(int LevelID, Player *player, Item *item, StatIncrease statIncrease)
+    void defineLevelReward(int LevelID, Player *player)
     {
-        
+        StatIncrease statIncrease;
         
         switch (LevelID)
         {
@@ -1004,28 +1006,31 @@ public:
                 
                 player->addItem(InventoryItems::Map);
                 statIncrease.increaseStats(player);
-                
                 break;
                 
             case 2:
                 player->addItem(InventoryItems::Sword);
                 player->acqCrit(true);
                 statIncrease.increaseStats(player);
+                break;
                 
             case 3:
                 player->addItem(InventoryItems::Shield);
                 player->acqBlock(true);
                 statIncrease.increaseStats(player);
+                break;
                 
             case 4:
                 player->addItem(InventoryItems::Armour);
                 player->acqLifeSteal(true);
                 statIncrease.increaseStats(player);
+                break;
                 
             case 5:
                 player->addItem(InventoryItems::Bow);
                 player->acqRangedAttack(true);
                 statIncrease.increaseStats(player);
+                break;
                 
             default:
                 break;
@@ -1050,7 +1055,8 @@ private:
     Level *level;
     
     bool isGameStarted = false;
-    bool isPlayerTurn = true;
+    bool isBattleOngoing = false;
+    bool isPlayerTurn = false;
     
 public:
     
@@ -1058,12 +1064,14 @@ public:
     
     bool gameStarted() {return isGameStarted;}
     bool playerTurn() {return isPlayerTurn;}
+    bool battleOngoing() {return isBattleOngoing;}
     int levelID() {return level->getLevelID();}
     
     //Setters
     
     void setGameStarted(bool gameState) {isGameStarted = gameState;}
     void setPlayerTurn(bool playerTurn) {isPlayerTurn = playerTurn;}
+    void setBattleOngoing(bool battleOngoing) {isBattleOngoing = battleOngoing;}
     
     
     
@@ -1101,7 +1109,20 @@ public:
     
     ~Game() {}
     
-    
+    //Increase current level index
+
+    bool clearLevel()
+    {
+        currentLevelIndex++;
+        if (currentLevelIndex >= levels.size())
+        {
+            return false;
+        }
+        Level* currentLevel = levels[currentLevelIndex - 1];
+        currentLevel->defineLevelReward(currentLevel->getLevelID(), player);
+
+        return true;
+    }
     
     void Init()
     {
@@ -1158,7 +1179,6 @@ public:
             level->spawnEnemies();
             levels.push_back(level);
             //cout << level->getLevelName() << endl;
-            //TEST 
         }
         
         
@@ -1187,6 +1207,8 @@ public:
                     case 'n':
                         //Start a new game
                         battleManager.setGameStarted(true);
+                        battleManager.setBattleOngoing(true);
+                        battleManager.setPlayerTurn(true);
                         currentLevelIndex = 0;
                         break;
                         
@@ -1210,81 +1232,108 @@ public:
                 player->printStats();
                 cout << "You encounter an enemy!" << endl;
                 
-                if(battleManager.playerTurn())
+                while(battleManager.battleOngoing())
                 {
-                    cout << "Battle:" << endl;
-                    cout << "Attack (Press 'A')" << endl;
-                    if (player->getHasRangedAttck())
+                    if(battleManager.playerTurn())
                     {
-                        cout << "Ranged Attack (Press 'R')" << endl;
-                    }
-                    cout << "Heal (Press 'H')" << endl;
-                    
-                    cin >> userInput;
-                    
-                    switch (userInput)
-                    {
-                        case 'A':
-                        case 'a':
-                            
-                            //if ()
-                            
-                            player->meleeAttack(currentEnemy);
-                            if (currentEnemy->getHealth() <= 0)
-                            {
-                                cout << "Enemy Defeated!" << endl;
-                                currentLevel->killCurrentEnemy();
+                        cout << "Battle:" << endl;
+                        cout << "Attack (Press 'A')" << endl;
+                        if (player->getHasRangedAttck())
+                        {
+                            cout << "Ranged Attack (Press 'R')" << endl;
+                        }
+                        cout << "Heal (Press 'H')" << endl;
+                        
+                        cin >> userInput;
+                        
+                        switch (userInput)
+                        {
+                            case 'A':
+                            case 'a':
                                 
-                            }
-                            
-                            battleManager.setPlayerTurn(false);
-                            break;
-                            
-                        case 'R':
-                        case 'r':
-                            
-                            if (player->getHasRangedAttck())
-                            {
-                                player->rangedAttack(enemy);
+                                //if ()
+                                
+                                player->meleeAttack(currentEnemy);
+                                if (currentEnemy->getHealth() <= 0)
+                                {
+                                    cout << "Enemy Defeated!" << endl;
+                                    currentLevel->killCurrentEnemy();
+                                    currentEnemy = currentLevel->getEnemy();
+                                    if (currentEnemy == nullptr)
+                                    {
+                                        if (clearLevel())
+                                        {
+                                           cout << currentLevel->getLevelName() << " Cleared!" << endl;
+                                           printCurrentLevel();
+                                           player->printStats();
+                                           currentLevel = levels[currentLevelIndex];
+                                           currentEnemy = currentLevel->getEnemy();
+                                        }
+                                        
+                                        else
+                                        {
+                                            cout << "Congratulations! You saved your sister!" << endl;
+                                            battleManager.setBattleOngoing(false);
+                                            isAppRunning = false;
+                                        }
+                                    }
+                                    
+                                    
+                                }
                                 
                                 battleManager.setPlayerTurn(false);
-                            }
-                            
-                            
-                            break;
-                            
-                        case 'H':
-                        case 'h':
-                            
-                            player->heal(player->getHealAmount());
-                            
-                            battleManager.setPlayerTurn(false);
-                            break;
-                            
-                        default:
-                            //incorrect input
-                            break;
+                                //cout << "Player turn ends" << endl;
+                                break;
+                                
+                            case 'R':
+                            case 'r':
+                                
+                                if (player->getHasRangedAttck())
+                                {
+                                    player->rangedAttack(currentEnemy);
+                                    
+                                    battleManager.setPlayerTurn(false);
+                                }
+                                
+                                
+                                break;
+                                
+                            case 'H':
+                            case 'h':
+                                
+                                player->heal(player->getHealAmount());
+                                
+                                battleManager.setPlayerTurn(false);
+                                break;
+                                
+                            default:
+                                //incorrect input
+                                break;
+                        }
+                    }
+                    
+                    else
+                    {
+                        //enemy AI battle
+                        
+                        
+                        
+                        /*switch (<#expression#>)
+                        {
+                            case <#constant#>:
+                                <#statements#>
+                                break;
+                                
+                            default:
+                                break;
+                        }*/
+                        
+                        //cout << "Enemy Turn ended" << endl;
+                        battleManager.setPlayerTurn(true);
                     }
                 }
-                
-                else
-                {
-                    //enemy AI battle
+
                     
-                    
-                    
-                    /*switch (<#expression#>)
-                    {
-                        case <#constant#>:
-                            <#statements#>
-                            break;
-                            
-                        default:
-                            break;
-                    }*/
-                    
-                    battleManager.setPlayerTurn(true);
-                }
                 
                 if (player->getHealth() == 0)
                 {
@@ -1292,10 +1341,6 @@ public:
                     battleManager.setGameStarted(false);
                 }
                 
-                else if (enemy->getHealth() == 0)
-                {
-                    
-                }
                 
                 
                 

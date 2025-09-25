@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXCopyFilesBuildPhase section */
-		0E921CFC2DD9A59A007AA4F1 /* CopyFiles */ = {
+		0EF56F822E84CA7D00E8E767 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = /usr/share/man/man1/;
@@ -19,19 +19,19 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		0E921CFE2DD9A59A007AA4F1 /* TEST2 */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = TEST2; sourceTree = BUILT_PRODUCTS_DIR; };
+		0EF56F842E84CA7D00E8E767 /* Murlocs XCode */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "Murlocs XCode"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		0E921D002DD9A59A007AA4F1 /* TEST2 */ = {
+		0EF56F862E84CA7D00E8E767 /* Murlocs XCode */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = TEST2;
+			path = "Murlocs XCode";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		0E921CFB2DD9A59A007AA4F1 /* Frameworks */ = {
+		0EF56F812E84CA7D00E8E767 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -41,18 +41,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		0E921CF52DD9A59A007AA4F1 = {
+		0EF56F7B2E84CA7D00E8E767 = {
 			isa = PBXGroup;
 			children = (
-				0E921D002DD9A59A007AA4F1 /* TEST2 */,
-				0E921CFF2DD9A59A007AA4F1 /* Products */,
+				0EF56F862E84CA7D00E8E767 /* Murlocs XCode */,
+				0EF56F852E84CA7D00E8E767 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		0E921CFF2DD9A59A007AA4F1 /* Products */ = {
+		0EF56F852E84CA7D00E8E767 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0E921CFE2DD9A59A007AA4F1 /* TEST2 */,
+				0EF56F842E84CA7D00E8E767 /* Murlocs XCode */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -60,63 +60,63 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		0E921CFD2DD9A59A007AA4F1 /* TEST2 */ = {
+		0EF56F832E84CA7D00E8E767 /* Murlocs XCode */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0E921D052DD9A59A007AA4F1 /* Build configuration list for PBXNativeTarget "TEST2" */;
+			buildConfigurationList = 0EF56F8B2E84CA7D00E8E767 /* Build configuration list for PBXNativeTarget "Murlocs XCode" */;
 			buildPhases = (
-				0E921CFA2DD9A59A007AA4F1 /* Sources */,
-				0E921CFB2DD9A59A007AA4F1 /* Frameworks */,
-				0E921CFC2DD9A59A007AA4F1 /* CopyFiles */,
+				0EF56F802E84CA7D00E8E767 /* Sources */,
+				0EF56F812E84CA7D00E8E767 /* Frameworks */,
+				0EF56F822E84CA7D00E8E767 /* CopyFiles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				0E921D002DD9A59A007AA4F1 /* TEST2 */,
+				0EF56F862E84CA7D00E8E767 /* Murlocs XCode */,
 			);
-			name = TEST2;
+			name = "Murlocs XCode";
 			packageProductDependencies = (
 			);
-			productName = TEST2;
-			productReference = 0E921CFE2DD9A59A007AA4F1 /* TEST2 */;
+			productName = "Murlocs XCode";
+			productReference = 0EF56F842E84CA7D00E8E767 /* Murlocs XCode */;
 			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		0E921CF62DD9A59A007AA4F1 /* Project object */ = {
+		0EF56F7C2E84CA7D00E8E767 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastUpgradeCheck = 1630;
+				LastUpgradeCheck = 2600;
 				TargetAttributes = {
-					0E921CFD2DD9A59A007AA4F1 = {
-						CreatedOnToolsVersion = 16.3;
+					0EF56F832E84CA7D00E8E767 = {
+						CreatedOnToolsVersion = 26.0.1;
 					};
 				};
 			};
-			buildConfigurationList = 0E921CF92DD9A59A007AA4F1 /* Build configuration list for PBXProject "TEST2" */;
+			buildConfigurationList = 0EF56F7F2E84CA7D00E8E767 /* Build configuration list for PBXProject "Murlocs XCode" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 0E921CF52DD9A59A007AA4F1;
+			mainGroup = 0EF56F7B2E84CA7D00E8E767;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 0E921CFF2DD9A59A007AA4F1 /* Products */;
+			productRefGroup = 0EF56F852E84CA7D00E8E767 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0E921CFD2DD9A59A007AA4F1 /* TEST2 */,
+				0EF56F832E84CA7D00E8E767 /* Murlocs XCode */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		0E921CFA2DD9A59A007AA4F1 /* Sources */ = {
+		0EF56F802E84CA7D00E8E767 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -126,7 +126,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		0E921D032DD9A59A007AA4F1 /* Debug */ = {
+		0EF56F892E84CA7D00E8E767 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -180,7 +180,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -188,7 +188,7 @@
 			};
 			name = Debug;
 		};
-		0E921D042DD9A59A007AA4F1 /* Release */ = {
+		0EF56F8A2E84CA7D00E8E767 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -236,14 +236,14 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
 			};
 			name = Release;
 		};
-		0E921D062DD9A59A007AA4F1 /* Debug */ = {
+		0EF56F8C2E84CA7D00E8E767 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -253,7 +253,7 @@
 			};
 			name = Debug;
 		};
-		0E921D072DD9A59A007AA4F1 /* Release */ = {
+		0EF56F8D2E84CA7D00E8E767 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -266,25 +266,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0E921CF92DD9A59A007AA4F1 /* Build configuration list for PBXProject "TEST2" */ = {
+		0EF56F7F2E84CA7D00E8E767 /* Build configuration list for PBXProject "Murlocs XCode" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0E921D032DD9A59A007AA4F1 /* Debug */,
-				0E921D042DD9A59A007AA4F1 /* Release */,
+				0EF56F892E84CA7D00E8E767 /* Debug */,
+				0EF56F8A2E84CA7D00E8E767 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0E921D052DD9A59A007AA4F1 /* Build configuration list for PBXNativeTarget "TEST2" */ = {
+		0EF56F8B2E84CA7D00E8E767 /* Build configuration list for PBXNativeTarget "Murlocs XCode" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0E921D062DD9A59A007AA4F1 /* Debug */,
-				0E921D072DD9A59A007AA4F1 /* Release */,
+				0EF56F8C2E84CA7D00E8E767 /* Debug */,
+				0EF56F8D2E84CA7D00E8E767 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 0E921CF62DD9A59A007AA4F1 /* Project object */;
+	rootObject = 0EF56F7C2E84CA7D00E8E767 /* Project object */;
 }
