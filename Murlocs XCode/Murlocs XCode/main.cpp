@@ -25,6 +25,8 @@ const float c_ceroFloat = 0.0f;
 const int c_oneInt = 1;
 const int c_ceroInt = 0;
 const int c_maxLevelCount = 6;
+
+//Enemy Abilities Damage and Chances
 const int c_enemyslapChance = 25;
 const int c_enemyWaterJetChance = 15;
 const float c_slapDamage = 1.2f;
@@ -42,9 +44,9 @@ const int c_maxHealth = 25;
 const int c_meleeDamage = 8;
 const int c_rangedDamage = 6;
 const int c_defence = 5;
-const int c_healAmount = 9;
+const int c_healAmount = 15;
 
-//Stat Increase Multiplier
+//Stat Increase Multiplier - Player
 const float c_incrHealthMultiplier = 1.45f;
 const float c_incrMelDmgMultiplier = 1.3f;
 const float c_incrRangDmgMultiplier = 1.25f;
@@ -52,10 +54,14 @@ const float c_incrDefMultiplier = 1.28f;
 const float c_incrHealMultiplier = 1.43f;
 
 //Enemy Stats
-const int c_enemyHealth = 10;
-const int c_enemyAtkDamage = 10;
-const int c_bossHealth = 50;
+const float c_enemyHealth = 12.0f;
+const float c_enemyAtkDamage = 6.0f;
+const int c_bossHealth = 250;
 const int c_bossAtkDamage = 35;
+
+//Stat Increase Multiplier - Enemy
+const float c_eHealthIncFactor = 1.3f;
+const float c_eAttackIncFactor = 1.2f;
 
 enum class RewardType
 {
@@ -105,7 +111,7 @@ public:
     
     int getInt(int min, int max)
     {
-        uniform_int_distribution<> distrib(min, max);
+        uniform_int_distribution<int> distrib(min, max);
         return distrib(engine);
     }
     
@@ -188,7 +194,7 @@ public:
     {
          //int value = rand() % c_moduloAbility;
          int value = rng.getInt(c_oneInt, c_moduloAbility);
-         if (value >= triggerChance)
+         if (value <= triggerChance)
          {
              return true;
          }
@@ -437,13 +443,15 @@ class Enemy
 {
 protected:
     int health;
+    int maxHealth;
     int atkDamage;
     
 public:
     //Parametrized Constructor
     Enemy(int e_health, int e_atkDamage)
     :health(e_health),
-    atkDamage(e_atkDamage)
+    atkDamage(e_atkDamage),
+    maxHealth(e_health)
     {
         //cout << "Enemy Spawned" << endl;
     }
@@ -451,7 +459,7 @@ public:
     
     void takeDamage(float damage)
     {
-        cout << "Enemy receives " << damage << endl;
+        cout << "Enemy receives " << damage << " damage points!" << endl;
         
         health -= damage;
         
@@ -464,7 +472,7 @@ public:
         cout << "Enemy Health: " << health << endl;
     }
     
-    int attack()
+    float attack()
     {
         float totalDamage = atkDamage;
         
@@ -485,6 +493,7 @@ public:
             cout << "The enemy uses Slap! Damage: " << totalDamage << endl;
             
         }
+        
 
         
         return totalDamage;
@@ -493,6 +502,7 @@ public:
     
     //Getters
     int getHealth() { return health;}
+    int getMaxHealth() {return maxHealth;}
     int getDamage() { return atkDamage;}
 };
 
@@ -524,6 +534,7 @@ public:
         }
         
         cout << "Boss Health: " << health << endl;
+        cout << "-----------------------" << endl;
     }
     
     int attack()
@@ -578,6 +589,7 @@ public:
             
             
         }
+        cout << "-----------------------" << endl;
         
         return totalDamage;
     }
@@ -610,6 +622,7 @@ public:
         cout << "Melee Damage: " << meleeDamage << endl;
         cout << "Ranged Damage: " << rangedDamage << endl;
         cout << "Defense: " << defence << endl;
+        cout << "-----------------------" << endl;
     }
     
     void meleeAttack(Enemy *enemy)
@@ -627,6 +640,7 @@ public:
         enemy->takeDamage(toalDamage);
         
         cout << "The enemy takes damage for: " << toalDamage << endl;
+        cout << "-----------------------" << endl;
     }
     
     void rangedAttack(Enemy *enemy)
@@ -637,6 +651,7 @@ public:
             Block blk(c_spAbilityChance);
             willTakeDamage = static_cast<bool>(blk.applyEffect());
             cout << "The enemy takes ranged damage for: " << rangedDamage << endl;
+            cout << "-----------------------" << endl;
     
         }
         
@@ -652,11 +667,14 @@ public:
             
             willTakeDamage = static_cast<bool>(blk.applyEffect());
             
+            
             if (!willTakeDamage)
             {
              
                 damage = 0.0f;
-                cout << "You receive " << damage << endl;
+                cout << "You Blocked the attack!" << endl;
+                cout << "You receive " << damage << " damage points!" << endl;
+                cout << "-----------------------" << endl;
                 willTakeDamage = true;
                 return;
                 
@@ -664,7 +682,8 @@ public:
         }
         
 
-        cout << "You receive " << damage << endl;
+        cout << "You receive " << damage << " damage points!" << endl;
+        cout << "-----------------------" << endl;
         
         health -= damage;
         if (health < c_ceroInt)
@@ -680,7 +699,7 @@ public:
     
     void heal(int amount)
     {
-        cout << "You heal for " << amount << endl;
+        cout << "You heal for " << amount << " HP" << endl;
         
         health += amount;
         if(health > maxHealth)
@@ -689,12 +708,14 @@ public:
         }
         
         cout << "Health: " << health << endl;
+        cout << "-----------------------" << endl;
     }
     
     void addItem(InventoryItems item)
     {
         items.push_back(item);
         cout << "You recieve: " << printItemName(item) << endl;
+        cout << "-----------------------" << endl;
     }
     
     //Getters
@@ -866,9 +887,10 @@ public:
     {
         cout << "Stats Increased!" << endl;
         
-        int health = playerToReward->getHealth();
-        int healthIncrease = health * c_incrHealthMultiplier;
+        int maxHealth = playerToReward->getMaxHealth();
+        int healthIncrease = maxHealth * c_incrHealthMultiplier;
         playerToReward->setMaxHealth(healthIncrease);
+        playerToReward->setHealth(playerToReward->getMaxHealth());
         
         cout << "Health: " << healthIncrease << endl;
         
@@ -977,14 +999,13 @@ public:
     
     //Spawn Enemies
     
-    void spawnEnemies()
+    void spawnEnemies(float c_enemyHealthInc, float c_enemyAttackInc)
     {
         for (int i = 0; i < id; i++)
         {
-            Enemy *enemy = new Enemy(c_enemyHealth, c_enemyAtkDamage);
+            Enemy *enemy = new Enemy(c_enemyHealth * c_enemyHealthInc, c_enemyAtkDamage * c_enemyAttackInc);
             enemies.push_back(enemy);
             
-            //cout << " " << endl;
         }
         
         if(id == c_maxLevelCount)
@@ -1170,15 +1191,18 @@ public:
         isAppRunning = true;
         
         string levelName;
+        float eHealthIncFactor = 1.0f;
+        float eAttackIncFactor = 1.0f;
         
         for (int i = c_ceroInt; i < c_maxLevelCount; i++)
         {
             levelName = format("Level {}", i + c_oneInt);
             
             Level* level = new Level(i + c_oneInt, levelName);
-            level->spawnEnemies();
+            level->spawnEnemies(eHealthIncFactor, eAttackIncFactor);
             levels.push_back(level);
-            //cout << level->getLevelName() << endl;
+            eHealthIncFactor *= c_eHealthIncFactor;
+            eAttackIncFactor *= c_eAttackIncFactor;
         }
         
         
@@ -1196,6 +1220,7 @@ public:
                 cout << "What do you want to do?" << endl;
                 cout << "Save her (Press 'N' to start a new game)" << endl;
                 cout << "Let them have her (Press 'Q' to quit the game" << endl;
+                cout << "-----------------------" << endl;
                 
                 cin >> userInput;
                 
@@ -1224,8 +1249,6 @@ public:
                 }
             }
             
-            //while (
-            
             else
             {
                 printCurrentLevel();
@@ -1236,6 +1259,7 @@ public:
                 {
                     if(battleManager.playerTurn())
                     {
+                        cout << "It's your Turn!" << endl;
                         cout << "Battle:" << endl;
                         cout << "Attack (Press 'A')" << endl;
                         if (player->getHasRangedAttck())
@@ -1243,6 +1267,7 @@ public:
                             cout << "Ranged Attack (Press 'R')" << endl;
                         }
                         cout << "Heal (Press 'H')" << endl;
+                        cout << "-----------------------" << endl;
                         
                         cin >> userInput;
                         
@@ -1250,8 +1275,6 @@ public:
                         {
                             case 'A':
                             case 'a':
-                                
-                                //if ()
                                 
                                 player->meleeAttack(currentEnemy);
                                 if (currentEnemy->getHealth() <= 0)
@@ -1264,6 +1287,7 @@ public:
                                         if (clearLevel())
                                         {
                                            cout << currentLevel->getLevelName() << " Cleared!" << endl;
+                                            cout << "-----------------------" << endl;
                                            printCurrentLevel();
                                            player->printStats();
                                            currentLevel = levels[currentLevelIndex];
@@ -1278,11 +1302,10 @@ public:
                                         }
                                     }
                                     
-                                    
+                                    break;
                                 }
                                 
                                 battleManager.setPlayerTurn(false);
-                                //cout << "Player turn ends" << endl;
                                 break;
                                 
                             case 'R':
@@ -1316,19 +1339,18 @@ public:
                     {
                         //enemy AI battle
                         
+                        cout << "Enemy's turn!" << endl;
                         
+                        int enemyDamage = currentEnemy->attack();
+                           player->takeDamage(enemyDamage);
+                           
+                           if (player->getHealth() <= 0)
+                           {
+                               cout << "Game Over" << endl;
+                               battleManager.setGameStarted(false);
+                               battleManager.setBattleOngoing(false);
+                           }
                         
-                        /*switch (<#expression#>)
-                        {
-                            case <#constant#>:
-                                <#statements#>
-                                break;
-                                
-                            default:
-                                break;
-                        }*/
-                        
-                        //cout << "Enemy Turn ended" << endl;
                         battleManager.setPlayerTurn(true);
                     }
                 }
@@ -1372,8 +1394,6 @@ protected:
 
 int main()
 {
-    //srand(time(0));
-    
     Game game;
     
     game.Init();
